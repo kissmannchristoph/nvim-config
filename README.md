@@ -41,6 +41,74 @@ npm install -g biomejs/biome
 npm install -g vim-language-server
 ```
 
+# Debian binaries
+
+```
+# 1. Systempakete aktualisieren und Basics installieren
+sudo apt update
+sudo apt install -y curl git fzf python3-pip python3-venv
+
+# 2. Node.js installieren (via NodeSource, da Debian Repo oft zu alt ist)
+curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
+sudo apt install -y nodejs
+
+# 3. Neovim installieren
+# WARNUNG: 'sudo apt install neovim' installiert oft eine sehr alte Version (< 0.9).
+# Für moderne Configs (LazyVim etc.) wird die neuste Version benötigt:
+curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux64.tar.gz
+sudo rm -rf /opt/nvim
+sudo tar -C /opt -xzf nvim-linux64.tar.gz
+# Zum Pfad hinzufügen (in .bashrc oder .zshrc):
+# export PATH="$PATH:/opt/nvim-linux64/bin"
+
+# 4. Python Tools (black, isort)
+# Auf modernen Debian/Ubuntu Systemen sollte man 'pipx' nutzen statt pip global
+sudo apt install -y pipx
+pipx ensurepath
+pipx install black
+pipx install isort
+
+# 5. Node.js Tools (LSPs, Formatter & Pyright)
+sudo npm install -g pyright
+sudo npm install -g prettierd
+sudo npm install -g vls
+sudo npm install -g @biomejs/biome
+sudo npm install -g vim-language-server
+
+# 6. Rust Analyzer & Stylua
+# Diese sind nicht standardmäßig in apt. Am besten via Cargo (Rust) installieren.
+# Falls Rust noch nicht installiert ist: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+cargo install rust-analyzer
+cargo install stylua
+```
+
+# Windows binaries (scoop required)
+
+- install `scoop` => https://scoop.sh/
+
+```
+# 1. Bucket für zusätzliche Tools hinzufügen (für neovim, fzf etc.)
+scoop bucket add extras
+scoop bucket add versions
+
+# 2. Haupt-Tools installieren
+scoop install neovim nodejs fzf stylua rust-analyzer
+
+# 3. Python installieren (falls noch nicht vorhanden, für black/isort)
+scoop install python
+
+# 4. Python-Tools (Formatter & Linter) via pip
+pip install black isort
+
+# 5. Node.js Tools (LSPs & Formatter) via npm
+# Hinweis: pyright ist eigentlich ein npm paket, brew versteckt das nur
+npm install -g pyright
+npm install -g prettierd
+npm install -g vls
+npm install -g @biomejs/biome
+npm install -g vim-language-server
+```
+
 Then copy this folder as `~/.config/nvim` and start neovim. That's all
 
 # Features #
