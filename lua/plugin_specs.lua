@@ -58,14 +58,6 @@ local plugin_specs = {
       require("config.treesitter")
     end,
   },
-  {
-    "nvim-treesitter/nvim-treesitter-textobjects",
-    event = "VeryLazy",
-    branch = "master",
-    config = function()
-      require("config.treesitter-textobjects")
-    end,
-  },
   { "machakann/vim-swap", event = "VeryLazy" },
 
   -- IDE for Lisp

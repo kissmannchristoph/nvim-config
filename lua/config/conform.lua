@@ -21,6 +21,8 @@ require("conform").setup {
     typescript = { "prettierd", "prettier", stop_after_first = true },
     vue = { "prettierd", "prettier", stop_after_first = true },
     yaml = { "yq", stop_after_first = true },
+    rst = { "rstfmt", stop_after_first = true },
+    md = { "markdownfmt", stop_after_first = true },
     format_on_save = {
       -- I recommend these options. See :help conform.format for details.
       lsp_format = "fallback",
