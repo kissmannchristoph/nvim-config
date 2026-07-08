@@ -54,6 +54,10 @@ local plugin_specs = {
     "nvim-treesitter/nvim-treesitter",
     event = "VeryLazy",
     build = ":TSUpdate",
+    dependencies = {
+      "windwp/nvim-ts-autotag",
+      "MeanderingProgrammer/treesitter-modules.nvim",
+    },
     config = function()
       require("config.treesitter")
     end,
