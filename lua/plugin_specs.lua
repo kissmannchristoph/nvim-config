@@ -126,6 +126,9 @@ local plugin_specs = {
       require("config.tokyodark")
     end,
   },
+  {
+    "olimorris/onedarkpro.nvim",
+  },
   { "nvim-tree/nvim-web-devicons", event = "VeryLazy" },
   {
     "akinsho/bufferline.nvim",
