@@ -128,6 +128,9 @@ local plugin_specs = {
   },
   {
     "olimorris/onedarkpro.nvim",
+    config = function()
+      require("config.onedarkpro")
+    end,
   },
   { "nvim-tree/nvim-web-devicons", event = "VeryLazy" },
   {
