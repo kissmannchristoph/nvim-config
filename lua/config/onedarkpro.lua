@@ -6,8 +6,8 @@ require("onedarkpro").setup {
     methods = "NONE", -- Style that is applied to methods
     numbers = "NONE", -- Style that is applied to numbers
     strings = "NONE", -- Style that is applied to strings
-    comments = "NONE", -- Style that is applied to comments
-    keywords = "NONE", -- Style that is applied to keywords
+    comments = "italic", -- Style that is applied to comments
+    keywords = "italic", -- Style that is applied to keywords
     constants = "NONE", -- Style that is applied to constants
     functions = "NONE", -- Style that is applied to functions
     operators = "NONE", -- Style that is applied to operators
